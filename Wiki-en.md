@@ -2,15 +2,17 @@
 
 # 1998: The Last Email
 
-**The Final Chinese Patch**　·　RETROCASE 01　/　v1.1.2
+**The Final Chinese Patch**　·　RETROCASE 01　/　v1.2.0
 
-[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.1.2)
+[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.2.0)
 
 > There was only one disc in the box. I waited twenty-eight years for the second.
 
 Beijing, winter 2026. Dad wants the west room cleared out. Chen Xiaoman posts a photo of two bundles of old computer magazines. Half a postcard peeks into the frame. Of all the people who might notice it, the first to write back is the woman who wrote his favorite walkthrough. She remembers finishing the game. He remembers doing exactly as she said and never seeing anyone come across the bridge.
 
 Read the mail that came into the offices of Night Shift. Lay a lending ledger beside a page proof. Take another look at what the shop assistants actually tested. By the time the old monitor warms up, you’ll have a choice to make for the boy you were at fourteen.
+
+**v1.2.0**　At the end of each chapter, Xiaoman writes a page for his father. All five endings now have a short epilogue. Take a closer look at the pictures to see what changed in the twenty-eight years between them.
 
 ![1998: The Last Email](father-1998.webp)
 
@@ -22,9 +24,9 @@ On Android, install the APK over the previous version to keep your progress. On 
 
 On a Mac or Chromebook, extract the Offline ZIP and open Mail1998.html in your browser. Keep the filename, location and browser the same. On iPhone or iPad, open the game in Safari, tap Share and choose Add to Home Screen. Launch it from the new icon while online and wait for “Ready to play offline.”
 
-Choose Start investigation. Read each chapter’s four main files (M) in any order. Follow any attachments (A) to the end and choose Mark as read and return. At 4 / 4 you can make a deduction. Extras (H) are optional, but worth a look.
+Read the four main documents in each chapter in any order. Follow any attachments to the end. Once you’ve read all four, decide what happened and pick the documents that support your answer. Open the original documents again from the notes at the end of the chapter.
 
-First decide what happened. Then choose the documents that prove it. If you get stuck, the feedback points to a gap in the evidence. Tap any picture to enlarge it. The Album keeps the ones you’ve found.
+Open a picture and tap a gold ring or an object’s name to look closer. There are 64 details across 38 illustrations. Xiaoman’s notebook keeps track of what you find. You can finish the story without finding them all. After each epilogue, expand the last section to retrace your deductions.
 
 Continue resumes your autosave. Tap Save while reading to make your first manual save. Tap again to overwrite it or load it. There’s one manual slot. Loading replaces your autosave and keeps your unlocked art and endings. Saves stay on this device. Removing the app or clearing site data may erase them.
 
@@ -86,9 +88,9 @@ Each story is yours to keep and play on its own. Go offline. Take as long as you
 
 Under the lamp there’s a tiny foot on the numeral one. Xiaoman copied A17 from his own disc. Lin borrowed R6 to write the walkthrough. Both remember perfectly well.
 
-**Deduction B**　Lin had R6. I had A17.
+**Deduction**　Lin had R6. I had A17.
 
-**Evidence C**　M01 + M02 + A02 · Letter, proof, ledger
+**Evidence**　Letter, proof, ledger
 
 </details>
 
@@ -100,9 +102,9 @@ Under the lamp there’s a tiny foot on the numeral one. Xiaoman copied A17 from
 
 Call the moment with the red yarn S4. A new drive still asked for another disc. A different disc brought the pier to life. Dad can put the screws back now.
 
-**Deduction C**　Does it say A17? Did you pick “Wait for him”?
+**Deduction**　Does it say A17? Did you pick “Wait for him”?
 
-**Evidence A**　A03 + M07 + M08 · Same save, different discs and PCs
+**Evidence**　Same save, different discs and PCs
 
 </details>
 
@@ -114,9 +116,9 @@ Call the moment with the red yarn S4. A new drive still asked for another disc. 
 
 An extra zero made the list easier to read. The branch that waits still called the sound by its old name. The sound was on the disc. The stock error message sent a boy looking for a disc that never existed.
 
-**Deduction A**　Have the wait route call FOG02 instead of FOG2.
+**Deduction**　Have the wait route call FOG02 instead of FOG2.
 
-**Evidence B**　A04 + M12 + A06 · Listings, reproduction, error rule
+**Evidence**　Listings, reproduction, error rule
 
 </details>
 
@@ -128,9 +130,9 @@ An extra zero made the list easier to read. The branch that waits still called t
 
 Six times the staff watched the credits roll. Run your finger down the event table. Both choices point to the same place. Even the boy who wanted to wait gets carried out to sea.
 
-**Deduction B**　It kept both options but made the boat leave either way.
+**Deduction**　It kept both options but made the boat leave either way.
 
-**Evidence A**　A07 + M16 · Event table and headcount
+**Evidence**　Event table and headcount
 
 </details>
 
@@ -142,9 +144,9 @@ Six times the staff watched the credits roll. Run your finger down the event tab
 
 Lin tried it twice herself. Then she pulled the emergency file from the replies folder. Stop the clock there for now. An unsent draft can’t tell you what happened in January.
 
-**Deduction C**　Lin tested twice and pulled the stopgap from the reply folder.
+**Deduction**　Lin tested twice and pulled the stopgap from the reply folder.
 
-**Evidence B**　M18 + M19 + A08 · Log, note, before and after
+**Evidence**　Log, note, before and after
 
 </details>
 
@@ -156,9 +158,9 @@ Lin tried it twice herself. Then she pulled the emergency file from the replies 
 
 The keys went back. The work went on. Follow Zhou’s name from the receipt through the blind test to the final payment on January 6. The paper trail ends there.
 
-**Deduction A**　Zhou delivers J04 in January. Both routes retested.
+**Deduction**　Zhou delivers J04 in January. Both routes retested.
 
-**Evidence C**　A09 + A10 + M24 · Receipt, blind test, settlement
+**Evidence**　Receipt, blind test, settlement
 
 </details>
 
@@ -170,9 +172,9 @@ The keys went back. The work went on. Follow Zhou’s name from the receipt thro
 
 The fax asked for the disc code to come out. Half a page was still there when it did. The correction, the cover disc update and the individual replies all stopped with Lin’s signature. Give the pressure and the decision a line each.
 
-**Deduction B**　Du pushed to drop the code. Lin signed a separate order stopping all three items.
+**Deduction**　Du pushed to drop the code. Lin signed a separate order stopping all three items.
 
-**Evidence C**　M25 + A11 + A12 + M28 · Request, proof, signature, action
+**Evidence**　Request, proof, signature, action
 
 </details>
 
@@ -184,9 +186,9 @@ The fax asked for the disc code to come out. Half a page was still there when it
 
 From S4, leave once and wait once. In one stern there’s a boy. In the other, an old man sits with him. At last it matters which line Xiaoman clicks.
 
-**Deduction C**　Try both from one save. Sail alone or wait and leave together.
+**Deduction**　Try both from one save. Sail alone or wait and leave together.
 
-**Evidence B**　M16 + A09 + A10 · Original endings, delivery ID, both tests
+**Evidence**　Original endings, delivery ID, both tests
 
 </details>
 
@@ -210,12 +212,12 @@ Choose Wait for him at the pier. If the letter comes up, leave it with Lin. List
 
 **05　The stamp**
 
-Read H1 in Chapter 1 and H5 in Chapter 7, or revisit both at the pier. Wait for him. Ask Lin to include the old envelope. Read past the pier and open the letter the following January. Hold the two pinholes up to the lamp. Let Dad explain why he paid for another twelve issues.
+Read “Back of letter 417” in Chapter 1 and “No postmark” in Chapter 7, or revisit both at the pier. Wait for him. Ask Lin to include the old envelope. Read past the pier and open the letter the following January. Hold the two pinholes up to the lamp. Let Dad explain why he paid for another twelve issues.
 
 Choose Finish reading to register each ending. A good place for your first manual save is just after the fourth file in Chapter 4. When you’re through with that branch, keep the slot for the pier in Chapter 8.
 
 </details>
 
-[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.1.2)
+[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.2.0)
 
 ![1998: The Last Email](Poster-en.jpg)

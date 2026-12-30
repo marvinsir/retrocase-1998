@@ -2,7 +2,7 @@
 
 [繁體中文](Wiki-zh-Hant.md)　·　[简体中文](Wiki-zh-Hans.md)　·　[日本語](Wiki-ja.md)　·　[English](Wiki-en.md)
 
-[▶ Play · 立即遊玩 · 今すぐ遊ぶ](https://marvinsir.github.io/retrocase-1998/)　·　[↓ Downloads · 下載 · ダウンロード](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.1.2)
+[▶ Play · 立即遊玩 · 今すぐ遊ぶ](https://marvinsir.github.io/retrocase-1998/)　·　[↓ Downloads · 下載 · ダウンロード](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.2.0)
 
 ![1998](west-night.webp)
 
@@ -14,6 +14,8 @@
 
 你會在《電腦夜班》的舊信件裡翻找答案。把借還簿放到校樣旁邊，再讀一遍櫃檯留下的測試記錄。等到舊電腦重新亮起，你要替十四歲的自己做一次選擇。
 
+**v1.2.0**　八章各有一頁寫給父親的推理筆記。五個結局都多了一段後話。點開插圖，還能看看父子倆隔了二十八年，各自留意到什麼。
+
 [遊戲上手 / 人物 / Wiki / 把紙揭開一角](Wiki-zh-Hant.md)　·　[Poster](Poster-zh-Hant.jpg)
 
 ## 1998：最后一封邮件　·　简体中文
@@ -23,6 +25,8 @@
 北京，2026 年冬天。父亲要腾出西屋，陈小满替两捆旧杂志拍了张照片。照片边上露出的半张明信片，却招来了当年写攻略的人。她记得自己通关了。小满也记得，照她写的每一步做，船边始终少了一个人。
 
 你会在《电脑夜班》的旧信件里翻找答案。把借还簿放到校样旁边，再读一遍柜台留下的测试记录。等到旧电脑重新亮起，你要替十四岁的自己做一次选择。
+
+**v1.2.0**　八章各有一页写给父亲的推理笔记，五个结局也都有了尾声。点开插图，还能看看父子俩隔了二十八年，各自留意到了什么。
 
 [游戏上手 / 人物 / Wiki / 把纸揭开一角](Wiki-zh-Hans.md)　·　[Poster](Poster-zh-Hans.jpg)
 
@@ -34,6 +38,8 @@
 
 雑誌『電脳夜勤』に残された手紙をたどり、貸出台帳とゲラを突き合わせ、店頭でのテスト記録を読み直す。やがて古いモニターに灯がともる。十四歳のあの日、選べなかったものを、今度こそ自分で選ぶために。
 
+**v1.2.0**　各章の終わりに、父に読んでもらうためのノートが一枚ずつ増えていきます。五つの結末には、それぞれ短い後日談を添えました。絵の中にも、二十八年の歳月を感じさせる小さな変化が隠れています。
+
 [遊び方 / 登場人物 / Wiki / 白い紙の端を、少しだけ](Wiki-ja.md)　·　[Poster](Poster-ja.jpg)
 
 ## 1998: The Last Email　·　English
@@ -44,14 +50,16 @@ Beijing, winter 2026. Dad wants the west room cleared out. Chen Xiaoman posts a 
 
 Read the mail that came into the offices of Night Shift. Lay a lending ledger beside a page proof. Take another look at what the shop assistants actually tested. By the time the old monitor warms up, you’ll have a choice to make for the boy you were at fourteen.
 
+**v1.2.0**　At the end of each chapter, Xiaoman writes a page for his father. All five endings now have a short epilogue. Take a closer look at the pictures to see what changed in the twenty-eight years between them.
+
 [Getting started / People / Wiki / Lift one corner of the page](Wiki-en.md)　·　[Poster](Poster-en.jpg)
 
-## v1.1.2　·　Offline editions
+## v1.2.0　·　Offline editions
 
-[Android APK](https://github.com/marvinsir/retrocase-1998/releases/download/v1.1.2/RetroCase-1998-v1.1.2.apk)　·　[Windows ZIP](https://github.com/marvinsir/retrocase-1998/releases/download/v1.1.2/RetroCase-1998-v1.1.2-Windows.zip)　·　[Mac / Chromebook / PC · Offline HTML](https://github.com/marvinsir/retrocase-1998/releases/download/v1.1.2/RetroCase-1998-v1.1.2-Offline.zip)
+[Android APK](https://github.com/marvinsir/retrocase-1998/releases/download/v1.2.0/RetroCase-1998-v1.2.0.apk)　·　[Windows ZIP](https://github.com/marvinsir/retrocase-1998/releases/download/v1.2.0/RetroCase-1998-v1.2.0-Windows.zip)　·　[Mac / Chromebook / PC · Offline HTML](https://github.com/marvinsir/retrocase-1998/releases/download/v1.2.0/RetroCase-1998-v1.2.0-Offline.zip)
 
 Android 6+ · Windows launcher uses Edge or Chrome · iPhone / iPad open the [web app](https://marvinsir.github.io/retrocase-1998/) in Safari, add it to the Home Screen, then launch it online once and wait for “Ready to play offline.”
 
-[Wiki](https://github.com/marvinsir/retrocase-1998/wiki) · [Releases](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.1.2) · [SHA-256](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.1.2)
+[Wiki](https://github.com/marvinsir/retrocase-1998/wiki) · [Releases](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.2.0) · [SHA-256](https://github.com/marvinsir/retrocase-1998/releases/download/v1.2.0/SHA256SUMS.txt)
 
 ![1998](Poster-zh-Hant.jpg)
