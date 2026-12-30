@@ -83,18 +83,20 @@ function sync(k){
  if(k==='P0')event('saucers');
  else if(k==='C1'||k==='M07')event('drive');
  else if(k==='A08')event('printer');
+ else if(k==='M22')event('lift');
  else if(/^q[1-8]$/.test(k))event('bag');
  else if(/^u[1-8]$/.test(k))event('lift');
  else if(/err/.test(k))event('empty');
  else if(/^v\d/.test(k))event('seal');
- else if(/^([MAH]|last)/.test(k)||k==='P1')event('paper');
+ else if(/^A/.test(k))event('lift');
+ else if(/^([MH]|last)/.test(k)||k==='P1')event('paper');
  else if(/^B[137]$/.test(k))event('pencil');
  else event('key');
  tick()
 }
 function see(){
  if(!active()||!engine||!scene)return;
- var ps=document.querySelectorAll('article p');
+ var ps=document.querySelectorAll(scene.indexOf('end')===0?'article p':'article>p');
  function reached(i){return ps[i]&&ps[i].getBoundingClientRect().top<window.innerHeight*.9}
  if(scene==='E4'||scene==='waitpaper'){
   if(reached(7)&&!live.h){
@@ -112,5 +114,6 @@ function onHide(){away=document.hidden;sleep()}
 document.addEventListener('visibilitychange',onHide);
 document.addEventListener('click',wake,true);
 document.addEventListener('touchend',wake,{passive:true});
-window.rcSound={cue:cue,sync:sync,see:see,pause:pause,wake:wake,vol:vol,test:function(){wake();event('key')}};
+function rest(){if(engine&&mode)switchTo('')}
+window.rcSound={rest:rest,cue:cue,sync:sync,see:see,pause:pause,wake:wake,vol:vol,test:function(){wake();event('key')}};
 })();

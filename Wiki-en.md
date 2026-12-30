@@ -2,27 +2,33 @@
 
 # 1998: The Last Email
 
-**The Final Chinese Patch**　·　RETROCASE 01　/　v1.3.0
+**The Final Chinese Patch**　·　RETROCASE 01　/　v1.4.1
 
-[▶ Play in your browser](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.3.0)
+[▶ Play in your browser](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.4.1)
 
-> Dad, did they write back?
+> “Keep your fingers off the shiny side.”  
+> “I know.”  
+> “That’s what you said when you were fourteen.”
 
-In 1998, fourteen-year-old Xiaoman waited forty minutes on the pier in *Fog Harbor*. The walkthrough said the lighthouse keeper would cross the bridge. All he got was a message asking for Disc Two. The box had only ever held one disc.
+Beijing, winter 1998. Three people at the dinner table, a plate of dumplings and one teacup of vinegar to pass around. Dad had borrowed all four dipping dishes. Long screws in one, short screws in another, everything laid out in the order he’d taken it apart.
 
-Dad took the CD drive apart twice. When he promised to buy a new one on payday, Xiaoman sat down to write to Lin, the woman behind the walkthrough. He pinned a stamp to the back of his letter. There was something he wanted her to tell Dad, right there on the first line of her reply.
+He was fixing the CD drive. Fourteen-year-old Chen Xiaoman had spent forty minutes waiting on a pier in *Fog Harbor*, just as the walkthrough said. The second blast of the ship’s horn never came. Instead, the game asked for Disc Two. The clerk at the shop opened another box for him. One disc in that one, too.
 
-Twenty-eight years later, Lin sends you a box. Now she needs your help. She finished the game, but was her copy the same as yours? Match her old emails to the magazine’s lending ledger, find out what became of the reply, and go back to the pier with Dad.
+Twenty-eight years later, you’re Xiaoman, opening a parcel from Lin, the woman who wrote the walkthrough. Inside are two Chinese translation patches with the same filename, a copy of the magazine’s lending ledger and a letter in your own handwriting. Lin saw the ending. Was she playing the same version you bought?
 
-## Start with one letter
+## Your first clue is on the disc
 
-1. Choose **Start investigation**. Follow the gold buttons through both scenes of the prologue. In Chapter 1, choose **Open the files**.
-2. Read **Could you put this on the first line?** and then **Attachment · Back of the box**. Choose **File and return**. The counter should now read **1 / 4**.
-3. File the other three documents. At **4 / 4**, decide what happened, then pick the set of documents that backs it up. You can try again.
+1. Choose **Start investigation** and follow the gold buttons through the prologue. In Chapter 1, find out whether Xiaoman and Lin played the same version.
+2. Read **Could you put this on the first line?** Notice what Xiaoman saw when he held the disc up to the light. Keep going through **Back of the box**. The counter will reach **1 / 4** on its own.
+3. After all four files, choose **Weigh the evidence**. Decide what happened, then pick the documents that support your answer. You can always try again or select **Compare originals**.
 
-Check **Goal** or **Show a hint** if you get stuck. Choose **Highlight**, then tap a paragraph to keep it in your notes. Use **Compare originals** while weighing the evidence. Close-ups and extra reading are optional.
+In **Settings**, the default for **Page controls** is **Auto**. Click the right side of the text to read on or the left to go back. On a touchscreen, swipe up or down. Tap the middle for the toolbar. **Scroll** offers three speeds. Open **Files** to read in any order.
 
-**v1.3.0**　Every chapter now opens with a question to guide you. Try out clues yourself, watch Dad’s expression change, and stay for a different epilogue in each of the five endings. This update also adds music, sound effects and animations that respond to your actions.　[About the game](Story-en.md)
+Open **Files** to investigate in any order. To file each piece of evidence yourself, turn off **Continuous reading** in **Settings**.
+
+**v1.4.1**　Eight chapters, five endings. Letters now flow straight into their attachments. Hold or double-click a paragraph to highlight it and keep up to six bookmarks in **Notes**. In Chapter 5, notice what Dad does when Xiaoman reads the draft aloud. In Chapter 6, you decide what to ask the caller.　[About the game](Story-en.md)
+
+After the last line, select **Close this page** to review your deductions or try another choice.
 
 ![1998: The Last Email](father-1998.webp)
 
@@ -202,7 +208,7 @@ From S4, leave once and wait once. In one stern there’s a boy. In the other, a
 
 **01　The first line**
 
-At the end of Chapter 5, read Dad the first line of the draft. The television gets a little quieter. You can let the investigation end here in the living room.
+At the end of Chapter 5, read Dad the first line of the draft. Choose **Read the epilogue** in the living room.
 
 **02　Proof of completion**
 
@@ -224,6 +230,6 @@ Choose Read the epilogue to register each ending. A good place for your first ma
 
 </details>
 
-[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.3.0)
+[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.4.1)
 
 ![1998: The Last Email](Poster-en.jpg)
