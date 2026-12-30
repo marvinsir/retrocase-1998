@@ -6,13 +6,13 @@
 
 [▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.2.0)
 
-> There was only one disc in the box. I waited twenty-eight years for the second.
+> The woman who wrote the walkthrough finished the game. Which disc did she play?
 
-Beijing, winter 2026. Dad wants the west room cleared out. Chen Xiaoman posts a photo of two bundles of old computer magazines. Half a postcard peeks into the frame. Of all the people who might notice it, the first to write back is the woman who wrote his favorite walkthrough. She remembers finishing the game. He remembers doing exactly as she said and never seeing anyone come across the bridge.
+Fourteen-year-old Xiaoman has waited forty minutes for the lighthouse keeper to cross the bridge. His dad has taken the CD drive apart twice and promised to buy another on payday. Hoping to save him the money, Xiaoman writes to the woman who wrote the walkthrough. Twenty-eight years later, she has a favor to ask.
 
-Read the mail that came into the offices of Night Shift. Lay a lending ledger beside a page proof. Take another look at what the shop assistants actually tested. By the time the old monitor warms up, you’ll have a choice to make for the boy you were at fourteen.
+Check the magazine’s sign-out ledger against a page proof and the tiny letters on a CD. Which disc did the writer play? Once you have a theory, pick the documents you’d show Dad to make your case.
 
-**v1.2.0**　At the end of each chapter, Xiaoman writes a page for his father. All five endings now have a short epilogue. Take a closer look at the pictures to see what changed in the twenty-eight years between them.
+**v1.2.0**　Read eight pages of Xiaoman’s notebook and five new epilogues. There are 64 optional details in 38 illustrations. Try tapping Dad’s glasses when the two of them are at the computer. Twenty-eight years later, tap them again.　[Behind the game](Story-en.md)
 
 ![1998: The Last Email](father-1998.webp)
 
