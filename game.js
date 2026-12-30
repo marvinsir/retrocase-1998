@@ -77,15 +77,12 @@ function recap(){
 function caseNotes(k,scene){
  if(scene.docs)return '<div class="notehead">'+jword('proof')+'</div>'+documentList(scene.docs);
  if(scene.ending)return '<div class="rule">◇</div>'+fold(jword('trace'),'<div class="leaf">'+esc(txt(scene.aside))+'</div>'+recap(),'after');
- if(/^u[1-8]$/.test(k)){
-  var docs=[];scene.actions.forEach(function(a){(a.docs||[]).forEach(function(q){if(docs.indexOf(q)<0)docs.push(q)})});
-  return fold(jword('recall'),documentList(docs.sort()),'after')
- }
+ if(/^u[1-8]$/.test(k))return referenceDocs(scene.chapter);
  return ''
 }
 function journal(){
  var obs=state.looked.filter(function(a){return spots[a.n]&&spots[a.n][a.i]}).slice().reverse();
- return '<section class="panel pages"><div class="bookbar"><h2>'+jword('journal')+'</h2>'+btn('close',t('close'))+'</div>'+recap()+'<h3>'+jword('details')+'</h3>'+(obs.length?obs.map(function(a){
+ return '<section class="panel pages"><div class="bookbar"><h2>'+jword('journal')+'</h2>'+btn('close',t('close'))+'</div>'+noteList(0)+recap()+'<h3>'+jword('details')+'</h3>'+(obs.length?obs.map(function(a){
   var d=txt(spots[a.n][a.i][2]).split('~');return fold(d[0],esc(d[1])+btn('img/'+a.n,jword('see'),'inspectlink'))
  }).join(''):'<p>'+jword('empty')+'</p>')+'</section>'
 }
@@ -183,35 +180,273 @@ document.addEventListener('input',function(e){
  rcSound.wake();var i=Number(e.target.dataset.mix);if(i<0)state.master=Number(e.target.value);else state.sound[i]=Number(e.target.value);
  e.target.previousElementSibling.textContent=e.target.value+'%';applyVolumes();save(false)
 });
-function header(){return '<header class="playing">'+btn('home',t('home'))+(mode==='read'?btn('slot',t('store')):'')+audioBtn()+btn('settings',t('settings'))+'</header>'}
+function header(){return '<header class="playing">'+btn('home',t('home'))+(mode==='read'?btn('guide',w('goal'),'helpbtn')+btn('slot',t('store')):'')+audioBtn()+btn('settings',t('settings'))+'</header>'}
 function home(){
- var has=state.pos;return '<header class="mainhead"><span class="id">RETROCASE<small>　/　01</small></span>'+audioBtn()+selector()+'</header><div class="home"><div class="splash"><img alt="'+esc(txt(G.title))+'" src="'+src('cover')+'"></div><section class="menu"><p class="intro">'+esc(t('cover'))+'</p>'+
+ var has=state.pos;return '<header class="mainhead"><span class="id">RETROCASE<small>　/　01</small></span>'+audioBtn()+selector()+'</header><div class="home"><div class="splash"><img alt="'+esc(txt(G.title))+'" src="'+src('cover')+'"></div><section class="menu"><p class="intro">'+esc(t('cover'))+'</p><div class="mission">'+esc(w('mission'))+'</div>'+
  (has?'<div class="sub">'+esc(txt(scenes[has.k].title))+'</div>':'')+btn(has?'continue':'start',t(has?'resume':'start'),'nav gold')+
- '<div class="flex" style="margin-top:10px">'+(has?btn('reset',t('again')):'')+btn('album',t('album'))+btn('settings',t('settings'))+'</div>'+(checkpoint?btn('askRead',t('fetch')+'　·　'+txt(scenes[checkpoint.pos.k].title),'nav slotlink'):'')+'<div class="stripe"><span>'+t('end')+'　'+state.ends.length+' / 5</span><span>'+t('offline')+'</span></div></section></div><footer>RETROCASE　·　1998　/　v1.2.0</footer>'
+ '<div class="flex" style="margin-top:10px">'+(has?btn('reset',t('again')):'')+btn('guide',w('how'))+btn('album',t('album'))+btn('settings',t('settings'))+'</div>'+(checkpoint?btn('askRead',t('fetch')+'　·　'+txt(scenes[checkpoint.pos.k].title),'nav slotlink'):'')+'<div class="stripe"><span>'+t('end')+'　'+state.ends.length+' / 5</span><span>'+t('offline')+'</span></div></section></div><footer>RETROCASE　·　1998　/　v1.3.0</footer>'
 }
-function album(){return header()+'<h1>'+t('album')+'　'+state.found.length+' / '+Object.keys(M).length+'</h1><div class="stripe">'+t('end')+'　'+state.ends.length+' / 5</div>'+state.ends.map(function(k){return '<div>'+esc(txt(scenes[k].ending||scenes[k].title))+'</div>'}).join('')+(state.looked.length?btn('book',jword('journal'),'nav binder'):'')+'<div class="grid" style="margin-top:16px">'+state.found.filter(function(n){return !!M[n]}).map(image).join('')+'</div>'}
+function album(){return header()+'<h1>'+t('album')+'　'+state.found.length+' / '+Object.keys(M).length+'</h1><div class="stripe">'+t('end')+'　'+state.ends.length+' / 5</div>'+endingList()+(state.looked.length||marks().length?btn('book',jword('journal'),'nav binder'):'')+'<div class="grid" style="margin-top:16px">'+state.found.filter(function(n){return !!M[n]}).map(image).join('')+'</div>'}
+function w(k){return txt(CASE.reader[k])}
+function flag(k){return state.pos.flags.indexOf(k)>=0}
+function chapter(n){return txt(scenes['C'+n].text).split('\n\n')[0]}
+function tally(n){return flag('d'+n)?4:[1,2,3,4].filter(function(i){return flag('r'+i)}).length}
+function nextFile(n,exclude){
+ if(flag('d'+n))return '';
+ for(var i=1;i<5;i++)if(i!==exclude&&!flag('r'+i))return 'M'+('0'+(4*n-4+i)).slice(-2);
+ return ''
+}
+function preferences(){
+ return '<div class="prefs">'+[['focus','focus'],['spacious','space'],['steady','anim']].map(function(pair){
+  var k=pair[0];return btn('pref/'+k,w(pair[1])+'　'+w((k==='steady'?!state[k]:state[k])?'on':'off'),'pref')
+ }).join('')+'</div>'
+}
+function hint(n){
+ return '<details class="little"><summary>'+esc(w('tip'))+'</summary><div>'+esc(w('h'+n))+'</div></details>'
+}
+function nextTip(k,n){
+ if(/^P/.test(k))return w('learn');
+ if(/^end/.test(k))return state.pos.done?w('credits'):w('goodbye');
+ if(/^(B5|B8|D0|lastH|waitpaper|E|H6)/.test(k))return w('ending');
+ if(/^box/.test(k)&&flag('d'+n))return txt(scenes.idx.text);
+ if(/^q/.test(k))return w('compare');
+ if(/^u/.test(k))return w('why');
+ if(/^B/.test(k))return w('againask');
+ if(/^v/.test(k))return w('mood');
+ if(k==='idx')return txt(scenes.idx.text);
+ if(/^H/.test(k))return w('extra');
+ if(/^[MA]/.test(k))return scenes[k].actions.some(function(a){return /^A/.test(a.goto)})?w('more'):w('mark');
+ return tally(n)===4?w('ready'):n===1?w('tip1'):w('slip')
+}
+function glossary(n){return '<details class="little glossary"><summary>'+esc(w('mean'))+'</summary><div>'+esc(w('def'+n))+'</div></details>'}
+function manual(){
+ var pos=mode==='read'?state.pos:null,n=pos?scenes[pos.k].chapter:0;
+ var x='<section class="panel pages howto"><div class="bookbar"><h2>'+esc(w('help'))+'</h2>'+btn('close',t('close'))+'</div>';
+ if(pos)x+='<div class="context">'+(n?'<strong>'+esc(chapter(n)+'　'+w('a'+n))+'</strong>':'')+'<p>'+esc(nextTip(pos.k,n))+'</p>'+(n?hint(n)+glossary(n):'')+'</div>';
+ x+='<div class="mission">'+esc(w('mission'))+'</div>';
+ return x+['plan','steps','toolhelp','why','later'].map(function(a){return '<p>'+esc(w(a))+'</p>'}).join('')+btn('close',t('close'),'nav gold')+'</section>'
+}
+function face(age,x){
+ if(state.focus)return '';
+ var n='cast'+age;
+ if(!M[n])Object.defineProperty(M,n,{value:{shared:'shared/'+n+'.webp'},enumerable:false});
+ return '<div role="img" aria-label="'+esc(age==='Final'?w('detail'+(x+1)).split('~')[0]:w('portrait'))+'" class="still" data-frame="'+x+'" style="background-image:url('+src(n)+');background-position:'+(x%2?100:0)+'% '+(x>1?100:0)+'%"></div>'
+}
+function speak(){
+ var k=state.pos.k,n=+k.slice(-1),past=k==='P0',choice=state.pos.talk,
+ a=w(k+'a').split('~'),b=w(k+'b').split('~');
+ var f=choice==='a'?[3,1,2,1,1,2,3,3,2][n]:choice==='b'?[2,3,1,3,3,3,1,2,3][n]:state.pos.replied&&past?1:0;
+ return face(past?'98':'26',f)+'<div class="atHome"><div class="cap">'+esc(w('opt'))+'</div>'+
+ (choice?'<div class="said" aria-live="polite"><strong>'+esc((choice==='a'?a:b)[0])+'</strong><div>'+esc((choice==='a'?a:b)[1])+'</div></div>'+btn('talk/clear',w('replay'),'soft'):
+ '<div class="asideTip">'+esc(w('againask'))+'</div>'+btn('talk/a',a[0],'nav')+btn('talk/b',b[0],'nav'))+'</div>'
+}
+function scenelet(n,side){
+ if(!side||state.focus)return '';
+ var b=side==='b',symbol='';
+ if(n===1||n===5||n===6||n===7){
+  var pairs={1:['06　 /　 R6','07　 /　 A17'],5:['FOG.TXT<br>PIER.TBL','FOG.TXT<br><s>PIER.TBL</s>'],6:['D30','J04'],7:['<s>A17</s>　J04','19 : 12　　╳']};
+  symbol='<div class="cardfile">'+pairs[n][b?1:0]+'</div>'
+ }else if(n===3||n===2){
+  var ok=n===3?b:!b;
+  symbol=(n===2?'<i class="cd"></i>':'')+'<strong>'+(n===2?(b?'A17':'R6'):(b?'FOG<em>0</em>2.VOC':'FOG2.VOC'))+'</strong>'+
+  (ok?'<span class="signal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':'<span class="notfound">×</span>')
+ }else{
+  symbol='<div class="tide"></div><div class="skiff"><i></i>'+(n===8&&b?'<i class="keeper"></i>':'')+'</div>'
+ }
+ return '<div class="sample scene'+n+'" aria-hidden="true">'+symbol+'</div>'
+}
+function bench(n){
+ var a=w('t'+n+'a').split('~'),b=w('t'+n+'b').split('~'),pick=state.pos.tryIt;
+ return '<div class="cap">'+esc(w('test'))+'</div><strong>'+esc(w('t'+n))+'</strong><div class="compare">'+
+ btn('lab/a',a[0],pick==='a'?'selected':'pick')+btn('lab/b',b[0],pick==='b'?'selected':'pick')+'</div>'+
+ (pick?'<div class="result" aria-live="polite">'+scenelet(n,pick)+'<div>'+esc((pick==='a'?a:b)[1])+'</div></div>':'')
+}
+function para(p){return '<p>'+esc(p)+'</p>'}
+function finale(){
+ var pos=state.pos,scene=scenes[pos.k],n=+pos.k.slice(-1),a=txt(scene.text).split('\n\n');
+ var x=n===5?face('26',pos.turn?2:0):'';
+ x+='<div class="lastLines">'+a.slice(0,2).map(para).join('')+'</div>';
+ if(!pos.turn&&!pos.done)return x+btn('turn',txt(scene.turn),'nav gold');
+ var last=n===5?-3:a.length;
+ x+='<div class="lastLines reply">'+a.slice(2,last).map(para).join('')+'</div>';
+ if(!pos.done&&n===5)return x+btn('finish',w('act5'),'nav gold');
+ if(n===5)x+='<div class="lastLines arrival">'+a.slice(-3).map(para).join('')+'</div>';
+ var line=w('detail'+n).split('~');
+ var still=n===5?face('26',3):face('Final',n-1);
+ if(state.focus)x+=fold(line[0],esc(line[1]),'souvenir');
+ else x+='<div class="souvenir"><button class="touchFrame" aria-expanded="'+!!pos.closeup+'" data-c="remember">'+still+'<span>'+esc(line[0])+'</span></button><div class="memory" aria-live="polite"'+(pos.closeup?'':' hidden')+'>'+esc(line[1])+'</div></div>';
+ return x+'<div class="theEnd">'+esc(w('savedend'))+'</div>'
+}
+function rerenderBlock(id,body,select){
+ var node=document.getElementById(id);
+ node.innerHTML=body;
+ var top=node.getBoundingClientRect().top;
+ if(select&&id!=='coda'){
+  var q=node.querySelector(select);
+  if(q)q.focus({preventScroll:true})
+ }
+ var Y=node.getBoundingClientRect(),b=el.querySelector('header').getBoundingClientRect().bottom+9;
+ if(id==='coda'){
+  var last=node.querySelector('.arrival')||node.querySelector('.reply');
+  if(last)window.scrollBy(0,last.getBoundingClientRect().top-b-18)
+ }else if(top<b||Y.bottom>innerHeight)window.scrollBy(0,top-b);
+ rcSound.see();save(true)
+}
+function actionBtn(i,name,gold,read){
+ return '<button data-c="act/'+i+'" class="option'+(gold?' gold':'')+(read?' read':'')+'"><span>'+esc(name)+'</span></button>'
+}
+function board(n,scene){
+ var count=tally(n),done=flag('d'+n),first=nextFile(n),main='',extra='',reason='',links='',warning='';
+ scene.actions.forEach(function(a,i){
+  if(!allowed(a))return;
+  var id=a.goto,j=+id.slice(1)-(n-1)*4;
+  if(/^M/.test(id)){
+   var read=done||flag('r'+j);
+   main+=actionBtn(i,(read?'✓　':'')+txt(scenes[id].title),first===id,read)
+  }else if(/^H/.test(id))extra+=actionBtn(i,(flag(id)?'✓　':'')+txt(scenes[id].title),false,false);
+  else if(/^q/.test(id))reason=actionBtn(i,txt(a.label),true);
+  else if(id==='E2')warning='<div class="asideTip">'+esc(w('ending'))+'</div>'+actionBtn(i,txt(a.label));
+  else links+=actionBtn(i,txt(a.label),done&&id==='idx')
+ });
+ return '<div class="reading desk"><section class="page"><article class="paper"><span class="id">'+esc(chapter(n))+'　·　'+esc(txt(scene.title))+'</span><h1>'+esc(w('a'+n))+'</h1><div class="meter"><span>'+esc(w('filed'))+'</span><b>'+count+' / 4</b></div><div class="bar"><i style="width:'+count*25+'%"></i></div><div class="brief">'+esc(done?txt(scenes.idx.text):count===4?w('ready'):count===0&&n===1?w('readfirst'):w('slip'))+'</div>'+hint(n)+glossary(n)+'</article>'+
+ reason+(count===4?'<div class="group">'+esc(w('archive'))+'</div>':'')+main+
+ (extra?'<div class="group">'+esc(w('extra'))+'</div>'+extra:'')+warning+'<div class="line"></div>'+links+foot(false)+'</section></div>'
+}
+function foot(ending){
+ var x=btn('book',jword('journal'),'nav binder');
+ if(ending)x+='<aside class="fiction">'+esc(w('credits'))+' '+jword('fiction')+'</aside>'+btn('home',t('home'),'nav gold')+btn('reset',t('again'),'nav');
+ if(state.trail.length)x+='<div class="prev">'+btn('back',t('prev'))+'</div>';
+ return x
+}
+function choices(k,scene,n){
+ var x='',available=scene.actions.filter(allowed);
+ if(/^(B[58]|D0|E[1-4])$/.test(k))x+='<div class="asideTip">'+esc(w('ending'))+'</div>';
+ scene.actions.forEach(function(a,i){
+  if(!allowed(a))return;
+  var gold=available.length===1||/^end/.test(a.goto)||/err/.test(k)&&i===0;
+  var file=/^[MA]/.test(k)&&/^box/.test(a.goto)&&!flag('d'+n),label=txt(a.label);
+  if(file){
+   var d=+(a.set||['r0'])[0].slice(1),id=nextFile(n,d);
+   if(id){
+    x+=btn('forward/'+i,w('forward')+'　'+txt(scenes[id].title),'nav gold');
+    gold=false;
+   }
+   label=w('return')
+  }
+  if(k==='B5'&&a.goto==='C6')gold=false;
+  x+=actionBtn(i,label,gold)
+ });
+ return x
+}
 function reading(){
- var pos=state.pos,k=pos.k,scene=scenes[k],v=S[k],pic=v.illustration,parts=txt(scene.text).split('\n\n'),ending=!scene.actions.length;
+ var pos=state.pos,k=pos.k,scene=scenes[k],v=S[k],pic=v.illustration,parts=txt(scene.text).split('\n\n'),ending=!scene.actions.length,n=scene.chapter;
  if(ending&&state.ends.indexOf(k)<0)state.ends.push(k);
  if(pic)unlock(pic);
- var html=header(),box=/^box[1-8]$/.test(k);
- var read=pos.flags.filter(function(f){return /^r[1-4]$/.test(f)}).length;
- if(box&&pos.flags.indexOf('d'+k.slice(-1))>=0)read=4;
- if(box)html+='<div class="stripe">'+t('read')+'　'+read+' / 4</div><div class="bar"><i style="width:'+read*25+'%"></i></div>';
- html+='<div class="reading'+(pic?' pictured':'')+'">'+(pic?'<div class="view">'+image(pic)+'</div>':'')+'<section class="page"><article class="paper '+v.layout+'"><span class="id">'+esc(kicker(k,scene))+'</span><h1>'+esc(txt(scene.title).replace(/^[MAH]\d+\s+/,''))+'</h1>';
+ var html=header(),c=/^C[1-8]$/.test(k),doc=/^[MA]\d/.test(k),q=/^q[1-8]$/.test(k),u=/^u[1-8]$/.test(k),solved=/^v[1-8]$/.test(k);
+ if(/^box/.test(k))return html+board(n,scene);
+ if(k==='P0'||c)html+='<div class="lead"><div class="cap">'+esc(c?chapter(n)+'　·　'+w('aim'):w('pre'))+'</div><strong>'+esc(c?w('a'+n):w('learn'))+'</strong>'+(c?'<div class="direction">'+esc(n===1?w('tip1'):w('h'+n))+'</div>':'')+'</div>';
+ if(doc)html+='<div class="docbar">'+esc(chapter(n)+'　'+w('a'+n))+'</div>';
+ var large=pic&&!state.focus,compact=doc&&['bench','editorial','west-night','west-room','memo','notes','paper'].indexOf(pic)>=0;
+ html+='<div class="reading'+(compact?' shortdoc':'')+(large?' pictured':'')+'">'+(large?'<div class="view">'+image(pic)+'</div>':'')+'<section class="page">';
+ html+='<article class="paper '+v.layout+'"><span class="id">'+esc((n&&!c?chapter(n)+'　·　':'')+(q?w('phase1'):u?w('phase2'):kicker(k,scene)))+'</span><h1>'+esc(txt(scene.title).replace(/^[MAH]\d+\s+/,''))+'</h1>';
+ if(pic&&state.focus)html+=btn('img/'+pic,w('showpic'),'smallPic');
  if(k==='M20'||k==='M31')html+='<div class="mail">'+t('to')+'　'+(k==='M20'?'':t('person'))+'<br>'+t('subject')+'　'+(k==='M31'?'':t('letter'))+'</div>';
- parts.forEach(function(p,i){html+='<p'+(!i&&parts.length>1&&!/^(v\d|end\d)/.test(k)?' class="dateline"':'')+'>'+esc(p)+'</p>';var j=(v.afterParagraphs||[]).indexOf(i);if(j>=0)html+=image(v.details[j])});
- if(!v.afterParagraphs)v.details.forEach(function(n){html+=image(n)});
- html+=caseNotes(k,scene)+'</article>';scene.actions.forEach(function(a,i){if(allowed(a))html+='<button data-c="act/'+i+'" class="option '+(/^q\d$/.test(a.goto)&&box?'gold':(a.requires||[]).some(function(f){return /^r\d$/.test(f)})?'read':'')+'"><span>'+esc(txt(a.label))+'</span></button>'});
- if(ending)html+='<aside class="fiction">'+jword('fiction')+'</aside>';html+=btn('book',jword('journal'),'nav binder');if(ending)html+=btn('home',t('home'),'nav gold')+btn('reset',t('again'),'nav');
- if(state.trail.length)html+='<div style="margin-top:18px">'+btn('back',t('prev'))+'</div>';return html+'</section></div>';
+ function detail(id){if(k==='P0'&&id==='father-1998'){unlock(id);return btn('img/'+id,w('original'),'orig')}return state.focus?btn('img/'+id,w('showpic'),'smallPic'):image(id)}
+ var writable=doc||/^H[1-5]$/.test(k);if(writable)html+='<div class="penArea"></div>';
+ if(ending)html+='<div id="coda">'+finale()+'</div>';
+ else{
+  parts.forEach(function(p,i){
+   if(!p||c&&i===0)return;
+   html+='<p'+(writable&&i>0?' data-row="'+i+'"':'')+(!i&&parts.length>1&&!/^(v|q|u|end|idx)/.test(k)?' class="dateline"':'')+'>'+esc(p)+'</p>';
+   var j=(v.afterParagraphs||[]).indexOf(i);if(j>=0)html+=detail(v.details[j])
+  });
+  if(!v.afterParagraphs)v.details.forEach(function(id){html+=detail(id)});
+ }
+ if(q||u||/err/.test(k))html+=hint(n)+glossary(n);
+ if(q||u||/err/.test(k))html+='<div class="myNotes">'+noteList(n)+'</div>';
+ if(q||/err/.test(k))html+=referenceDocs(n);
+ html+=caseNotes(k,scene)+'</article>';
+ if(q)html+='<div class="interactive lab" id="lab">'+bench(n)+'</div>';
+ if(k==='P0'||/^B[1-8]$/.test(k))html+='<div class="interactive" id="talk">'+speak()+'</div>';
+ if(doc&&(/^[MA]0[12]$/.test(k)||/^A/.test(scene.actions[0].goto)))html+='<div class="asideTip">'+esc(nextTip(k,n))+'</div>';
+ if(q)html+='<div class="group">'+esc(w('stageq'))+'</div>';
+ html+=choices(k,scene,n)+foot(ending);
+ return html+'</section></div>'
 }
-function reveal(){if(mode!=='read')return;rcSound.see();var d=S[state.pos.k].details;if(!d.length)return;var pics=el.querySelectorAll('article .art');for(var i=0;i<pics.length;i++){var box=pics[i].getBoundingClientRect();if(box.top<innerHeight*.9&&box.bottom>0)unlock(d[i])}}
-function draw(y,q){document.title=txt(G.title);clearTimeout(timer);document.documentElement.lang=state.lang;document.documentElement.style.setProperty('--size',state.size+'px');el.innerHTML=mode==='home'?home():mode==='album'?album():reading();align(q,y);rcSound.sync(mode==='read'?state.pos.k:'@title');reveal();save(false)}
+
+
+function reveal(){if(mode!=='read')return;rcSound.see();var d=S[state.pos.k].details;if(!d.length)return;var pics=el.querySelectorAll('article .art');for(var i=0;i<pics.length;i++){var box=pics[i].getBoundingClientRect();if(box.top<innerHeight*.9&&box.bottom>0)unlock(pics[i].dataset.c.split('/')[1])}}
+function marks(){
+ if(!Array.isArray(state.marks))state.marks=[];
+ return state.marks
+}
+function markID(k,i){return k+'|'+state.lang+'|'+i}
+function noteList(n){
+ var keep=marks().filter(function(id){return !n||scenes[id.split('|')[0]].chapter===n}).reverse();
+ if(!keep.length)return '';
+ return fold(w(n?'labelmark':'marks')+'　'+keep.length,keep.map(function(id){
+  var v=id.split('|'),rec=scenes[v[0]],heading=txt(rec.title),quote=rec.text[v[1]].split('\n\n')[+v[2]];
+  return '<div class="scrap"><span>'+esc(chapter(rec.chapter)+'　'+heading)+'</span><div>'+esc(quote)+'</div>'+(n?'':btn('rub/'+id,w('rub'),'erase'))+'</div>'
+ }).join(''),'highlights')
+}
+function penBar(){
+ return '<div class="penBar">'+btn('pen',w(state.pos.pen?'donepen':'pen'),'pen')+btn('book',w('allnotes'),'peek')+'</div>'+(state.pos.pen?'<div class="pencue">'+esc(w('peninfo'))+'</div>':state.pos.k==='M01'?'<div class="pencue">'+esc(w('caption'))+'</div>':'')
+}
+function prepPen(){
+ var v=document.querySelector('.penArea');
+ if(!v)return;
+ v.innerHTML=penBar();
+ document.querySelectorAll('article [data-row]').forEach(function(p){
+  var j=+p.dataset.row,kept=marks().indexOf(markID(state.pos.k,j))>=0;
+  p.classList.toggle('kept',kept);p.classList.toggle('pencil',!!state.pos.pen);
+  if(state.pos.pen){
+   p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-pressed',String(kept));p.dataset.c='mark/'+j
+  }else ['role','tabindex','aria-pressed','data-c'].forEach(function(s){p.removeAttribute(s)})
+ })
+}
+function markLine(id,erase){
+ var data=marks(),idx=data.indexOf(id);
+ if(idx===-1&&!erase)data.push(id);
+ if(idx!==-1)data.splice(idx,1);
+ rcSound.cue(idx<0?'pencil':'cloth');
+ var f=el.querySelector('[data-c="mark/'+id.split('|')[2]+'"]');
+ if(!erase&&f){
+  f.classList.toggle('kept',idx<0);
+  f.setAttribute('aria-pressed',String(idx<0))
+ }
+ save(true);
+ if(erase){
+  var scroll=ov.scrollTop;panel('book');var notes=ov.querySelector('.highlights');if(notes)notes.open=true;ov.scrollTop=scroll;
+  var q=el.querySelector('.myNotes');if(q)q.innerHTML=noteList(scenes[state.pos.k].chapter);prepPen()
+ }
+ notice(w(idx<0?'kept':'erased'))
+}
+document.addEventListener('keydown',function(e){
+ if(!modal&&(e.key===' '||e.key==='Enter')&&e.target.classList.contains('pencil')){e.preventDefault();e.target.click()}
+});
+function referenceDocs(n){
+ var list=[];
+ for(var a=1;a<=4;a++){
+  var id='M'+('0'+(4*n-4+a)).slice(-2);list.push(id);
+  while(/^A/.test(scenes[id].actions[0].goto)){id=scenes[id].actions[0].goto;list.push(id)}
+ }
+ scenes['u'+n].actions.forEach(function(a){(a.docs||[]).forEach(function(id){if(list.indexOf(id)<0)list.push(id)})});
+ return fold(w('review'),documentList(list),'after')
+}
+function endingList(){
+ return state.ends.map(function(k){
+  var scene=scenes[k];
+  if(!scene||!scene.ending)return '';
+  var n=+k.slice(-1);return fold(txt(scene.ending)+'　'+txt(scene.title),(n===5?face('26',3):face('Final',n-1))+'<div class="leaf">'+esc(txt(scene.text))+'</div><div class="theEnd">'+esc(txt(scene.aside))+'</div>','epilogues')
+ }).join('')
+}
+
+function draw(y,q){document.title=txt(G.title);document.documentElement.classList.toggle('steady',!!state.steady);document.documentElement.classList.toggle('spacious',!!state.spacious);clearTimeout(timer);document.documentElement.lang=state.lang;document.documentElement.style.setProperty('--size',state.size+'px');el.innerHTML=mode==='home'?home():mode==='album'?album():reading();prepPen();align(q,y);rcSound.sync(mode==='read'?state.pos.k:'@title');reveal();save(false)}
 function panel(kind,arg){modal=kind;ov.hidden=false;ov.className='';document.body.style.overflow='hidden';var html='';
+ if(kind==='guide')html=manual();
  if(kind==='image'){ov.className='zoom';scale=1;unlock(arg);save(false);html=inspect(arg)}
  if(kind==='book')html=journal();
- if(kind==='settings')html='<section class="panel"><h2>'+t('settings')+'</h2><div class="flex"><span>'+t('lang')+'</span>'+selector()+'</div><div class="flex">'+btn('size-','A−')+'<b>'+t('type')+' '+state.size+'</b>'+btn('size+','A＋')+'</div>'+audioUI()+'<p>'+t('size')+'</p>'+btn('close',t('close'),'nav gold')+'</section>';
+ if(kind==='settings')html='<section class="panel"><h2>'+t('settings')+'</h2><div class="flex"><span>'+t('lang')+'</span>'+selector()+'</div><div class="flex">'+btn('size-','A−')+'<b>'+t('type')+' '+state.size+'</b>'+btn('size+','A＋')+'</div>'+preferences()+audioUI()+'<p>'+t('size')+'</p>'+btn('close',t('close'),'nav gold')+'</section>';
  if(kind==='audio')html='<section class="panel mixer"><h2>'+t('volume')+'</h2>'+audioUI()+btn('close',t('close'),'nav gold')+'</section>';
  if(kind==='slots'||kind==='askRead'||kind==='askWrite')html=slotUI(kind);
  if(kind==='confirm')html='<section class="panel"><p>'+t('reset')+'</p><div class="flex">'+btn('close',t('cancel'))+btn('start',t('ok'),'gold')+'</div></section>';
@@ -221,7 +456,43 @@ var bookY=null;function close(){if(modal==='image'&&bookY!==null){panel('book');
 function goHome(){save(true);mode='home';draw(0)}
 function back(){if(modal){close();return true}if(mode==='home')return false;if(mode==='read'&&state.trail.length){state.pos=state.trail.pop();draw(state.pos.y)}else goHome();return true}
 window.backGame=back;
+document.addEventListener('toggle',function(e){if(e.target.open&&e.target.tagName==='DETAILS')rcSound.cue('lift')},true);
 document.addEventListener('click',function(e){var target=e.target.closest('[data-c]');if(!target){if(e.target===ov)close();return}var a=target.dataset.c.split('/');switch(a[0]){
+case 'remember':
+ state.pos.closeup=!state.pos.closeup;
+ target.setAttribute('aria-expanded',String(state.pos.closeup));
+ target.nextElementSibling.hidden=!state.pos.closeup;
+ if(state.pos.closeup){rcSound.cue([null,'saucers','pencil','steps','cloth','lift'][+state.pos.k.slice(-1)]);target.nextElementSibling.scrollIntoView({block:'nearest'})}
+ save(true);break;
+case 'pen':state.pos.pen=!state.pos.pen;prepPen();rcSound.cue('tin');save(true);break;
+case 'mark':markLine(markID(state.pos.k,+a[1]),false);break;
+case 'rub':markLine(a[1],true);break;
+case 'guide':panel('guide');break;
+case 'pref':
+ var before=document.querySelectorAll('article p'),ref=Array.prototype.find.call(before,function(p){return p.getBoundingClientRect().bottom>76}),refTop=ref&&ref.getBoundingClientRect().top,refIdx=Array.prototype.indexOf.call(before,ref);
+ state[a[1]]=!state[a[1]];var old=scrollY;draw(old);
+ var after=document.querySelectorAll('article p')[refIdx];if(after&&old>70)window.scrollBy(0,after.getBoundingClientRect().top-refTop);
+ save(true);panel('settings');break;
+case 'talk':
+ state.pos.talk=a[1]==='clear'?'':a[1];state.pos.replied=true;
+ rcSound.cue(!state.pos.talk?'lift':state.pos.k==='P0'&&a[1]==='b'?'tin':a[1]==='a'?'chair':'cloth');
+ rerenderBlock('talk',speak(),state.pos.talk?'button':'button');break;
+case 'lab':
+ var sceneNo=scenes[state.pos.k].chapter;state.pos.tryIt=a[1];
+ rcSound.cue([null,['lift','lift'],['spinOK','spinErr'],['empty','horns'],['line','line'],['print','print'],['bag','bag'],['lift','seal'],['line','horns']][sceneNo][a[1]==='a'?0:1]);
+ rerenderBlock('lab',bench(sceneNo),'.selected');break;
+case 'forward':
+ var oldk=state.pos.k;
+ go(+a[1]);if(oldk!==state.pos.k&&/^box/.test(state.pos.k)){
+ var curr=scenes[state.pos.k],to=nextFile(curr.chapter);
+ if(to)go(curr.actions.findIndex(function(a){return a.goto===to&&allowed(a)}))
+ }break;
+case 'turn':case 'finish':
+ var eNo=+state.pos.k.slice(-1);
+ state.pos.turn=true;state.pos.done=eNo!==5||a[0]==='finish';
+ rcSound.cue(a[0]==='finish'?'door':[null,'knock','pencil','steps','cloth','magazines'][eNo]);
+ rerenderBlock('coda',finale(),'button');break;
+
 case 'spot':selectSpot(+a[1]);break;
 case 'book':panel('book');break;
 case 'audio':panel('audio');break;

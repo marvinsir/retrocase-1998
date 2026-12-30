@@ -1,61 +1,31 @@
-[繁體中文](Story-zh-Hant.md) · [简体中文](Story-zh-Hans.md) · [日本語](Story-ja.md) · [English](Story-en.md)
+[繁體中文](Story-zh-Hant.md)　·　[简体中文](Story-zh-Hans.md)　·　[日本語](Story-ja.md)　·　[English](Story-en.md)
 
-# The woman who wrote the walkthrough finished the game. Which disc did she play?
+# 1998: The Last Email
 
-![1998: The Last Email](X-en.jpg)
+[▶ Play in your browser](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.3.0)
 
-“Please insert Disc 2.”
+[![1998: The Last Email](X-en.jpg)](https://marvinsir.github.io/retrocase-1998/)
 
-There was one disc in the box.
+> Dad, did they write back?
 
-The woman at the counter opened the last copy in the shop, right there in front of him.
+In 1998, fourteen-year-old Xiaoman waited forty minutes on the pier in *Fog Harbor*. The walkthrough said the lighthouse keeper would cross the bridge. All he got was a message asking for Disc Two. The box had only ever held one disc.
 
-One disc.
+Dad took the CD drive apart twice. When he promised to buy a new one on payday, Xiaoman sat down to write to Lin, the woman behind the walkthrough. He pinned a stamp to the back of his letter. There was something he wanted her to tell Dad, right there on the first line of her reply.
 
-Beijing, winter 1998. Fourteen-year-old Chen Xiaoman has spent six months’ allowance on a PC game called Fog Harbor. He knows exactly how it ends. He’s got the December issue of Night Shift open to page 63.
+Twenty-eight years later, Lin sends you a box. Now she needs your help. She finished the game, but was her copy the same as yours? Match her old emails to the magazine’s lending ledger, find out what became of the reply, and go back to the pier with Dad.
 
-When the last boat pulls in, choose “Wait for him.” The horn will sound twice. The old lighthouse keeper will walk across the bridge.
+Xiaoman used to tape a sheet of paper over the last page of a walkthrough. When he got stuck, he’d lift one corner. You can do that here, too. Take a break and tap Dad’s glasses, or look at the four little dishes on the table. Of all the nights for Dad to fill them with screws, he picked the night Mum made dumplings.
 
-Xiaoman waits forty minutes. The computer still wants Disc 2.
+## Start with one letter
 
-His dad takes the CD drive apart twice. The first time, he borrows all four little dishes the family uses for vinegar and lines up the screws in the order they came out. That night they have dumplings. The three of them pass a teacup of vinegar around the table.
+1. Choose **Start investigation**. Follow the gold buttons through both scenes of the prologue. In Chapter 1, choose **Open the files**.
+2. Read **Could you put this on the first line?** and then **Attachment · Back of the box**. Choose **File and return**. The counter should now read **1 / 4**.
+3. File the other three documents. At **4 / 4**, decide what happened, then pick the set of documents that backs it up. You can try again.
 
-After the second try, Dad says he’ll buy a new drive on payday.
+Check **Goal** or **Show a hint** if you get stuck. Choose **Highlight**, then tap a paragraph to keep it in your notes. Use **Compare originals** while weighing the evidence. Close-ups and extra reading are optional.
 
-That’s when Xiaoman writes to the woman who wrote the walkthrough. Toward the end of his letter, he asks a favor.
+[▶ Play in your browser](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.3.0)
 
-“If it isn’t the drive, would you put ‘Mr. Chen, your CD drive is fine’ on the first line of your reply?
+**v1.3.0**　Every chapter now opens with a question to guide you. Try out clues yourself, watch Dad’s expression change, and stay for a different epilogue in each of the five endings. This update also adds music, sound effects and animations that respond to your actions.
 
-Dad only reads the first line.”
-
-Imagine you’re the editor who opens that envelope. How sure would you have to be to write that line?
-
-I made a little detective game around that question. It’s called 1998: The Last Email.
-
-Twenty-eight years later, Xiaoman posts a photo of two bundles of old computer magazines. Half a postcard has crept into the frame. Someone wants a better look at it.
-
-It’s Ms. Lin.
-
-“Xiaoman, I really did finish the game back then. Could you find out which disc I played?”
-
-After years of working on Chinese editions of PC games, I developed a reflex. Whenever someone said, “We fixed that,” I’d ask, “In which build?”
-
-The translator changed a line. The right words appeared on screen. Fine. Now, when the boat pulled away from the pier, how many people were on it?
-
-You’ll read the tiny lettering around the hub of a CD, check the magazine’s sign-out ledger and puzzle over a note meant for the typesetter. Once you think you know what happened, pick the documents you’d put in front of Dad to make your case.
-
-For v1.2.0, I gave Xiaoman a notebook. At the end of each of the eight chapters he writes a page for his father. You can unfold the original letters alongside his notes and see if you agree. Each of the five endings has a short epilogue, too.
-
-One small thing I hope you’ll try. When you see father and son leaning over the computer, tap Dad’s glasses. Twenty-eight years later, do it again.
-
-There are 64 details to find in 38 illustrations. Feel free to miss a few.
-
-And a question for anyone who remembers naming their own save files. What did you call yours?
-
-One of Xiaoman’s is called “Definitely Right.”
-
-The one underneath it is called “Definitely Right This Time.”
-
-Play in your browser in English, Japanese, Traditional Chinese or Simplified Chinese.
-
-[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Wiki](Wiki-en.md)　·　[Poster](Poster-en.jpg)
+[Illustrated guide & hidden spoilers](Wiki-en.md)　·　[Poster](Poster-en.jpg)

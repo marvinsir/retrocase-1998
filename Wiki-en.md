@@ -2,17 +2,27 @@
 
 # 1998: The Last Email
 
-**The Final Chinese Patch**　·　RETROCASE 01　/　v1.2.0
+**The Final Chinese Patch**　·　RETROCASE 01　/　v1.3.0
 
-[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.2.0)
+[▶ Play in your browser](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.3.0)
 
-> The woman who wrote the walkthrough finished the game. Which disc did she play?
+> Dad, did they write back?
 
-Fourteen-year-old Xiaoman has waited forty minutes for the lighthouse keeper to cross the bridge. His dad has taken the CD drive apart twice and promised to buy another on payday. Hoping to save him the money, Xiaoman writes to the woman who wrote the walkthrough. Twenty-eight years later, she has a favor to ask.
+In 1998, fourteen-year-old Xiaoman waited forty minutes on the pier in *Fog Harbor*. The walkthrough said the lighthouse keeper would cross the bridge. All he got was a message asking for Disc Two. The box had only ever held one disc.
 
-Check the magazine’s sign-out ledger against a page proof and the tiny letters on a CD. Which disc did the writer play? Once you have a theory, pick the documents you’d show Dad to make your case.
+Dad took the CD drive apart twice. When he promised to buy a new one on payday, Xiaoman sat down to write to Lin, the woman behind the walkthrough. He pinned a stamp to the back of his letter. There was something he wanted her to tell Dad, right there on the first line of her reply.
 
-**v1.2.0**　Read eight pages of Xiaoman’s notebook and five new epilogues. There are 64 optional details in 38 illustrations. Try tapping Dad’s glasses when the two of them are at the computer. Twenty-eight years later, tap them again.　[Behind the game](Story-en.md)
+Twenty-eight years later, Lin sends you a box. Now she needs your help. She finished the game, but was her copy the same as yours? Match her old emails to the magazine’s lending ledger, find out what became of the reply, and go back to the pier with Dad.
+
+## Start with one letter
+
+1. Choose **Start investigation**. Follow the gold buttons through both scenes of the prologue. In Chapter 1, choose **Open the files**.
+2. Read **Could you put this on the first line?** and then **Attachment · Back of the box**. Choose **File and return**. The counter should now read **1 / 4**.
+3. File the other three documents. At **4 / 4**, decide what happened, then pick the set of documents that backs it up. You can try again.
+
+Check **Goal** or **Show a hint** if you get stuck. Choose **Highlight**, then tap a paragraph to keep it in your notes. Use **Compare originals** while weighing the evidence. Close-ups and extra reading are optional.
+
+**v1.3.0**　Every chapter now opens with a question to guide you. Try out clues yourself, watch Dad’s expression change, and stay for a different epilogue in each of the five endings. This update also adds music, sound effects and animations that respond to your actions.　[About the game](Story-en.md)
 
 ![1998: The Last Email](father-1998.webp)
 
@@ -23,10 +33,6 @@ The people, magazine, company and game in this story are fictional.
 On Android, install the APK over the previous version to keep your progress. On Windows, extract the ZIP and open Mail1998.exe. The unsigned launcher opens a separate game window using an existing installation of Edge or Chrome.
 
 On a Mac or Chromebook, extract the Offline ZIP and open Mail1998.html in your browser. Keep the filename, location and browser the same. On iPhone or iPad, open the game in Safari, tap Share and choose Add to Home Screen. Launch it from the new icon while online and wait for “Ready to play offline.”
-
-Read the four main documents in each chapter in any order. Follow any attachments to the end. Once you’ve read all four, decide what happened and pick the documents that support your answer. Open the original documents again from the notes at the end of the chapter.
-
-Open a picture and tap a gold ring or an object’s name to look closer. There are 64 details across 38 illustrations. Xiaoman’s notebook keeps track of what you find. You can finish the story without finding them all. After each epilogue, expand the last section to retrace your deductions.
 
 Continue resumes your autosave. Tap Save while reading to make your first manual save. Tap again to overwrite it or load it. There’s one manual slot. Loading replaces your autosave and keeps your unlocked art and endings. Saves stay on this device. Removing the app or clearing site data may erase them.
 
@@ -214,10 +220,10 @@ Choose Wait for him at the pier. If the letter comes up, leave it with Lin. List
 
 Read “Back of letter 417” in Chapter 1 and “No postmark” in Chapter 7, or revisit both at the pier. Wait for him. Ask Lin to include the old envelope. Read past the pier and open the letter the following January. Hold the two pinholes up to the lamp. Let Dad explain why he paid for another twelve issues.
 
-Choose Finish reading to register each ending. A good place for your first manual save is just after the fourth file in Chapter 4. When you’re through with that branch, keep the slot for the pier in Chapter 8.
+Choose Read the epilogue to register each ending. A good place for your first manual save is just after the fourth file in Chapter 4. When you’re through with that branch, keep the slot for the pier in Chapter 8.
 
 </details>
 
-[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.2.0)
+[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.3.0)
 
 ![1998: The Last Email](Poster-en.jpg)
