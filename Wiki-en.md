@@ -2,9 +2,9 @@
 
 # 1998: The Last Email
 
-**The Final Chinese Patch**　·　RETROCASE 01　/　v1.4.1
+**The Final Chinese Patch**　·　RETROCASE 01　/　v1.5.0
 
-[▶ Play in your browser](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.4.1)
+[▶ Play in your browser](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.5.0)
 
 > “Keep your fingers off the shiny side.”  
 > “I know.”  
@@ -19,14 +19,14 @@ Twenty-eight years later, you’re Xiaoman, opening a parcel from Lin, the woman
 ## Your first clue is on the disc
 
 1. Choose **Start investigation** and follow the gold buttons through the prologue. In Chapter 1, find out whether Xiaoman and Lin played the same version.
-2. Read **Could you put this on the first line?** Notice what Xiaoman saw when he held the disc up to the light. Keep going through **Back of the box**. The counter will reach **1 / 4** on its own.
-3. After all four files, choose **Weigh the evidence**. Decide what happened, then pick the documents that support your answer. You can always try again or select **Compare originals**.
+2. In **Could you put this on the first line?**, find the letters and numbers Xiaoman saw when he held the disc up to the light. Press and hold or double-click that passage to underline it. Read through **Back of the box** to reach **1 / 4**.
+3. After all four files, choose **Weigh the evidence**. Make your deduction and select **Build my own case**. For a little help, choose **Look through the loan book with Dad**. Pick one passage from each letter and one entry from the ledger, then select **Check the evidence**. You can also choose a set of documents to move on.
 
-In **Settings**, the default for **Page controls** is **Auto**. Click the right side of the text to read on or the left to go back. On a touchscreen, swipe up or down. Tap the middle for the toolbar. **Scroll** offers three speeds. Open **Files** to read in any order.
+In **Settings**, the default for **Page controls** is **Auto**. Click the right side of the text to read on or the left to go back. On a touchscreen, swipe up or down. Tap the middle for the toolbar. **Scroll** offers three speeds. Open **Files** to read in any order. In continuous reading mode, select the counter at the top to look back through earlier files and return to the line you left. Help Dad with a small job early on and he may bring it up later.
 
 Open **Files** to investigate in any order. To file each piece of evidence yourself, turn off **Continuous reading** in **Settings**.
 
-**v1.4.1**　Eight chapters, five endings. Letters now flow straight into their attachments. Hold or double-click a paragraph to highlight it and keep up to six bookmarks in **Notes**. In Chapter 5, notice what Dad does when Xiaoman reads the draft aloud. In Chapter 6, you decide what to ask the caller.　[About the game](Story-en.md)
+**v1.5.0**　Eight chapters, five endings. You can now use passages you’ve underlined as evidence. Missed a clue? Open the original and choose again. Each chapter closes with a short note from Xiaoman. Open **How I worked it out** to follow his reasoning. In Chapter 6, someone on the phone asks you to read a little of an old letter. You choose which part.　[About the game](Story-en.md)
 
 After the last line, select **Close this page** to review your deductions or try another choice.
 
@@ -230,6 +230,6 @@ Choose Read the epilogue to register each ending. A good place for your first ma
 
 </details>
 
-[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.4.1)
+[▶ Play now](https://marvinsir.github.io/retrocase-1998/)　·　[Downloads](https://github.com/marvinsir/retrocase-1998/releases/tag/v1.5.0)
 
 ![1998: The Last Email](Poster-en.jpg)

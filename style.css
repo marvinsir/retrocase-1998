@@ -325,4 +325,52 @@ main article.paper [data-c],main article.paper summary{cursor:pointer}
 @media(max-width:390px){.navGroup button{font-size:14px}.navPref{margin:9px 0;padding:9px 0}#overlay .panel .navPref p{font-size:14px}}
 @media(max-width:355px){.navGroup{gap:4px}.navGroup button{font-size:13px}:lang(ja) .navGroup button{font-size:12px}}
 
+.reed .toc15{margin-right:auto;color:#e8c380;padding-inline:6px;border:1px solid #90b3a766}
+.jump15{position:fixed;z-index:5;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;background:#163e3d;color:#fff5d6;border:1px solid #ddbb7a;box-shadow:0 3px 12px #10231d55}
+.paper .go15,.callOptions .go15{background:#1e514a;color:#fff6de;text-align:center;border:1px solid #15413b}
+.paper .proofHelp{color:#59503e;font:inherit;font-size:.87em;line-height:1.55;margin:.4em 0 .8em}
+.cite15{margin:1em 0;border-left:3px solid #af723a;padding:.45em .8em;color:#42351f;background:#dec89755;line-height:1.7}
+.cite15 small,.clip15 small{display:block;font-weight:600;margin-bottom:.35em;color:#744820}
+.binder15,.binder15 button{overflow-wrap:anywhere;line-height:1.55}
+#overlay .binder15{font-size:var(--size);max-width:790px}
+.binder15 .bookbar{z-index:5;top:-12px;min-height:58px;gap:6px}
+.binder15 .bookbar button{flex-shrink:0}
+.binder15 h3{font-size:1em;margin:1.1em 0 .44em;color:#edce91}
+.binder15 .rail15{position:sticky;top:45px;z-index:3;background:#123039;padding:6px 0 9px;border-bottom:1px solid #89ac9b}
+.row15,.slips15{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.row15{justify-content:space-between;font-size:16px;color:#f0dbad}
+.row15 button,.slips15 button{padding:.48em .6em;font-size:15px;min-height:40px;text-align:left}
+#why15:not(:empty){color:#ffdb96;margin-top:.35em;line-height:1.48;font-size:max(.85em,16px)}
+.question15{margin:.8em auto;white-space:pre-line;font-size:1.03em;color:#fff6e2}
+#overlay .binder15 p,.source15 small{color:#bfdbd3;font-size:.86em}
+.source15{border-top:1px solid #58726c;margin-bottom:3px}
+.source15 summary{cursor:pointer;min-height:44px;padding:12px 0;color:#fde5bb;scroll-margin-top:160px}
+.binder15 .clip15{display:block;width:100%;text-align:left;background:#faefd6;color:#282b24;font-size:inherit;margin:.5em 0;border:2px solid transparent;border-radius:4px;padding:.65em;line-height:1.72;scroll-margin-top:176px;white-space:pre-line}
+.binder15 .clip15[aria-pressed=true]{background:#ffe1a5;border-color:#e2a53f;box-shadow:inset 5px 0 #8c521c}
+.clip15[aria-pressed=true] span:before{content:'✓ ';font-weight:bold;color:#185444}
+.slips15{margin-top:12px}
+.slips15 button{background:#254d4b;color:#fff3cc}
+.pair15{display:grid;grid-template-columns:minmax(0,1fr);gap:.85em}
+.pair15 .response15{font-weight:600;color:#215547;scroll-margin-bottom:2em}
+.compare15 .excerpt{padding:.72em}
+@media(min-width:1050px){.chapterRoll .pair15{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){#overlay .binder15{padding:10px}.reed{gap:4px}.reed button{padding-inline:5px}.binder15 .bookbar h2{font-size:17px!important}.row15 button{font-size:14px}}
+@media(max-height:490px){.binder15 .rail15{position:static}}
+
+.row15 .counter15{background:transparent;color:#ffdf9f;border:none;padding:4px 2px;text-decoration:underline;text-underline-offset:4px}
+
+.guide15{margin:1em 0;border:1px solid #af9162;padding:0 .6em .1em;border-radius:4px}
+.guide15 summary{font-weight:bold;color:#ffda92}
+.guide15 .pair15{gap:.3em}
+.guide15 .hint15{font-size:.9em;color:#ffdfa0;margin-bottom:.5em}
+.binder15 .seeSource15{padding:3px 8px;font-size:15px;min-height:38px;margin:3px 0 0 6px}
+.readAloud15{border-left:3px solid #a36337;padding-left:.65em;background:#f3d59877}
+#call .go15,#afterPhone15 .go15{font-size:inherit}
+#pair15 button[aria-pressed=false]{color:#244844;background:transparent}
+#pair15 button[aria-pressed=true]:before{content:'✓ '}
+@media(min-width:700px){.guide15 .pair15{grid-template-columns:1fr 1fr;align-items:stretch}}
+@media(max-width:400px){#overlay .binder15 .bookbar button{font-size:17px;min-height:44px}#why15:not(:empty){font-size:clamp(16px,.85em,21px)}}
+
+@media(min-height:491px){.binder15 .bottom15{display:none}}
+
 #offline{text-align:center;font:13px/1.6 system-ui;color:#accac1;padding:6px 12px 22px}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}header{top:env(safe-area-inset-top)}
